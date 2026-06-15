@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./bookstore-backend
+    container_name: bookstore_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_DEBUG=True
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    volumes:
+      - backend_db:/app/db
+
+  frontend:
+    build: ./bookstore-frontend
+    container_name: bookstore_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    depends_on:
+      - backend
+
+volumes:
+  backend_db:
